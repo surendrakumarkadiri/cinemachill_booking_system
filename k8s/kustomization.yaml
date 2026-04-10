@@ -1,0 +1,40 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: cinema-system
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - secret.yaml
+  - postgres.yaml
+  - cassandra.yaml
+  - kafka.yaml
+  - elasticsearch-redis.yaml
+  - user-service.yaml
+  - event-service.yaml
+  - booking-service.yaml
+  - search-service.yaml
+  - payment-notification-services.yaml
+  - api-gateway.yaml
+  - ingress.yaml
+
+images:
+  - name: cinema/api-gateway
+    newTag: latest
+  - name: cinema/user-service
+    newTag: latest
+  - name: cinema/booking-service
+    newTag: latest
+  - name: cinema/event-service
+    newTag: latest
+  - name: cinema/search-service
+    newTag: latest
+  - name: cinema/payment-service
+    newTag: latest
+  - name: cinema/notification-service
+    newTag: latest
+
+commonLabels:
+  app.kubernetes.io/managed-by: kustomize
+  app.kubernetes.io/part-of: cinema-booking-system
