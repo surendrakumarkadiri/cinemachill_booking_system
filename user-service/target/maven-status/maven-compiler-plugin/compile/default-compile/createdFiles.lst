@@ -2,5 +2,6 @@ com\cinemachill\userservice\service\UserService.class
 com\cinemachill\userservice\UserServiceApplication.class
 com\cinemachill\userservice\config\SecurityConfig.class
 com\cinemachill\userservice\repository\UserRepository.class
+com\cinemachill\userservice\exception\GlobalExceptionHandler.class
 com\cinemachill\userservice\controller\UserController.class
 com\cinemachill\userservice\model\User.class

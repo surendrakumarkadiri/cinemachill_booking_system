@@ -1,0 +1,606 @@
+{
+  "info": {
+    "_postman_id": "4058d526-7fe3-4d0a-b701-f54e56293a45",
+    "name": "Cinema Chill Booking",
+    "description": "Postman collection for all exposed Cinema Chill Booking endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API Gateway",
+      "item": [
+        {
+          "name": "Auth - Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"secret\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway_url}}/api/auth/login",
+              "host": [
+                "{{gateway_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Auth - Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"secret\",\n  \"email\": \"test@example.com\",\n  \"phone\": \"1234567890\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway_url}}/api/auth/register",
+              "host": [
+                "{{gateway_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Auth - Validate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway_url}}/api/auth/validate",
+              "host": [
+                "{{gateway_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "validate"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Service",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{user_service_url}}/api/users/health",
+              "host": [
+                "{{user_service_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Authenticate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"secret\"\n}"
+            },
+            "url": {
+              "raw": "{{user_service_url}}/api/users/authenticate",
+              "host": [
+                "{{user_service_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "authenticate"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"newuser\",\n  \"password\": \"secret\",\n  \"email\": \"newuser@example.com\",\n  \"phone\": \"1234567890\"\n}"
+            },
+            "url": {
+              "raw": "{{user_service_url}}/api/users/register",
+              "host": [
+                "{{user_service_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "register"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Booking Service",
+      "item": [
+        {
+          "name": "Bookings by User",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{booking_service_url}}/api/bookings/user/{{user_id}}",
+              "host": [
+                "{{booking_service_url}}"
+              ],
+              "path": [
+                "api",
+                "bookings",
+                "user",
+                "{{user_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Booking",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{booking_service_url}}/api/booking/{{booking_id}}",
+              "host": [
+                "{{booking_service_url}}"
+              ],
+              "path": [
+                "api",
+                "booking",
+                "{{booking_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Seat Map",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{booking_service_url}}/api/showtime/{{show_id}}/seats",
+              "host": [
+                "{{booking_service_url}}"
+              ],
+              "path": [
+                "api",
+                "showtime",
+                "{{show_id}}",
+                "seats"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reserve Seats",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"showtimeId\": \"show123\",\n  \"userId\": \"user123\",\n  \"seatIds\": [\"A1\", \"A2\"]\n}"
+            },
+            "url": {
+              "raw": "{{booking_service_url}}/api/booking/reserve",
+              "host": [
+                "{{booking_service_url}}"
+              ],
+              "path": [
+                "api",
+                "booking",
+                "reserve"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Confirm Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"holdId\": \"hold123\",\n  \"paymentId\": \"payment123\"\n}"
+            },
+            "url": {
+              "raw": "{{booking_service_url}}/api/booking/confirm",
+              "host": [
+                "{{booking_service_url}}"
+              ],
+              "path": [
+                "api",
+                "booking",
+                "confirm"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Release Hold",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{booking_service_url}}/api/booking/release/{{hold_id}}",
+              "host": [
+                "{{booking_service_url}}"
+              ],
+              "path": [
+                "api",
+                "booking",
+                "release",
+                "{{hold_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Event Service",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{event_service_url}}/api/events/health",
+              "host": [
+                "{{event_service_url}}"
+              ],
+              "path": [
+                "api",
+                "events",
+                "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Events",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{event_service_url}}/api/events?q=movie&location=city&date=2026-04-11",
+              "host": [
+                "{{event_service_url}}"
+              ],
+              "path": [
+                "{{event_service_url}}",
+                "api",
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "movie"
+                },
+                {
+                  "key": "location",
+                  "value": "city"
+                },
+                {
+                  "key": "date",
+                  "value": "2026-04-11"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Event",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{event_service_url}}/api/events/{{event_id}}",
+              "host": [
+                "{{event_service_url}}"
+              ],
+              "path": [
+                "api",
+                "events",
+                "{{event_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Event Showtimes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{event_service_url}}/api/events/{{event_id}}/showtimes",
+              "host": [
+                "{{event_service_url}}"
+              ],
+              "path": [
+                "api",
+                "events",
+                "{{event_id}}",
+                "showtimes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"New Movie\",\n  \"description\": \"A great film\",\n  \"location\": \"Cinema City\",\n  \"date\": \"2026-04-15T20:00:00Z\"\n}"
+            },
+            "url": {
+              "raw": "{{event_service_url}}/api/events/admin/events",
+              "host": [
+                "{{event_service_url}}"
+              ],
+              "path": [
+                "api",
+                "events",
+                "admin",
+                "events"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Showtime",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"event123\",\n  \"startTime\": \"2026-04-15T20:00:00Z\",\n  \"price\": 12.50\n}"
+            },
+            "url": {
+              "raw": "{{event_service_url}}/api/events/admin/showtimes",
+              "host": [
+                "{{event_service_url}}"
+              ],
+              "path": [
+                "api",
+                "events",
+                "admin",
+                "showtimes"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search Service",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{search_service_url}}/api/search/health",
+              "host": [
+                "{{search_service_url}}"
+              ],
+              "path": [
+                "api",
+                "search",
+                "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{search_service_url}}/api/search?q=movie&location=city&date=2026-04-11",
+              "host": [
+                "{{search_service_url}}"
+              ],
+              "path": [
+                "{{search_service_url}}",
+                "api",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "movie"
+                },
+                {
+                  "key": "location",
+                  "value": "city"
+                },
+                {
+                  "key": "date",
+                  "value": "2026-04-11"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment Service",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{payment_service_url}}/api/payments/health",
+              "host": [
+                "{{payment_service_url}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "health"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notification Service",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{notification_service_url}}/api/notifications/health",
+              "host": [
+                "{{notification_service_url}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "health"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "gateway_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "user_service_url",
+      "value": "http://localhost:8081",
+      "type": "string"
+    },
+    {
+      "key": "event_service_url",
+      "value": "http://localhost:8082",
+      "type": "string"
+    },
+    {
+      "key": "search_service_url",
+      "value": "http://localhost:8083",
+      "type": "string"
+    },
+    {
+      "key": "booking_service_url",
+      "value": "http://localhost:8084",
+      "type": "string"
+    },
+    {
+      "key": "payment_service_url",
+      "value": "http://localhost:8085",
+      "type": "string"
+    },
+    {
+      "key": "notification_service_url",
+      "value": "http://localhost:8086",
+      "type": "string"
+    },
+    {
+      "key": "jwt_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "user123",
+      "type": "string"
+    },
+    {
+      "key": "booking_id",
+      "value": "booking123",
+      "type": "string"
+    },
+    {
+      "key": "show_id",
+      "value": "show123",
+      "type": "string"
+    },
+    {
+      "key": "hold_id",
+      "value": "hold123",
+      "type": "string"
+    },
+    {
+      "key": "event_id",
+      "value": "event123",
+      "type": "string"
+    }
+  ]
+}

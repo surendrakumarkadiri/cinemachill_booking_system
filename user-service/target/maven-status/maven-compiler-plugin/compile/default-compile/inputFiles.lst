@@ -1,5 +1,6 @@
 C:\Users\ASUS\cinema_chill_booking_system\user-service\src\main\java\com\cinemachill\userservice\config\SecurityConfig.java
 C:\Users\ASUS\cinema_chill_booking_system\user-service\src\main\java\com\cinemachill\userservice\controller\UserController.java
+C:\Users\ASUS\cinema_chill_booking_system\user-service\src\main\java\com\cinemachill\userservice\exception\GlobalExceptionHandler.java
 C:\Users\ASUS\cinema_chill_booking_system\user-service\src\main\java\com\cinemachill\userservice\model\User.java
 C:\Users\ASUS\cinema_chill_booking_system\user-service\src\main\java\com\cinemachill\userservice\repository\UserRepository.java
 C:\Users\ASUS\cinema_chill_booking_system\user-service\src\main\java\com\cinemachill\userservice\service\UserService.java

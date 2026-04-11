@@ -2,6 +2,7 @@ C:\Users\ASUS\cinema_chill_booking_system\booking-service\src\main\java\com\cine
 C:\Users\ASUS\cinema_chill_booking_system\booking-service\src\main\java\com\cinemachill\booking\config\KafkaConfig.java
 C:\Users\ASUS\cinema_chill_booking_system\booking-service\src\main\java\com\cinemachill\booking\controller\BookingController.java
 C:\Users\ASUS\cinema_chill_booking_system\booking-service\src\main\java\com\cinemachill\booking\controller\BookingFlowController.java
+C:\Users\ASUS\cinema_chill_booking_system\booking-service\src\main\java\com\cinemachill\booking\exception\GlobalExceptionHandler.java
 C:\Users\ASUS\cinema_chill_booking_system\booking-service\src\main\java\com\cinemachill\booking\model\BookingEntity.java
 C:\Users\ASUS\cinema_chill_booking_system\booking-service\src\main\java\com\cinemachill\booking\model\SeatEntity.java
 C:\Users\ASUS\cinema_chill_booking_system\booking-service\src\main\java\com\cinemachill\booking\model\SeatHoldEntity.java

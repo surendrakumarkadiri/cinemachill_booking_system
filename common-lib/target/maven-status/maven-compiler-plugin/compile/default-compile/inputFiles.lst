@@ -6,8 +6,14 @@ C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachi
 C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\BookingReserveRequest.java
 C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\BookingResponse.java
 C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\BookingStatus.java
+C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\ErrorResponse.java
 C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\EventDto.java
 C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\SeatDto.java
 C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\SeatStatus.java
 C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\ShowtimeDto.java
 C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\VenueDto.java
+C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\exception\BaseServiceException.java
+C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\exception\ConflictException.java
+C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\exception\InvalidRequestException.java
+C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\exception\NotFoundException.java
+C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\exception\UnauthorizedException.java

@@ -1,4 +1,5 @@
 com\cinemachill\eventservice\EventServiceApplication.class
+com\cinemachill\eventservice\exception\GlobalExceptionHandler.class
 com\cinemachill\eventservice\repository\EventRepository.class
 com\cinemachill\eventservice\service\EventService.class
 com\cinemachill\eventservice\controller\EventController.class

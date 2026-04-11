@@ -1,7 +1,10 @@
 package com.cinemachill.gateway.service;
 
 import com.cinemachill.gateway.dto.AuthRequest;
+import com.cinemachill.gateway.exception.UserServiceUnavailableException;
 import com.cinemachill.gateway.util.JwtUtil;
+import io.github.resilience4j.circuitbreaker.CircuitBreaker;
+import io.github.resilience4j.reactor.circuitbreaker.operator.CircuitBreakerOperator;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
@@ -15,17 +18,19 @@ public class AuthService {
 
     private final WebClient webClient;
     private final JwtUtil jwtUtil;
+    private final CircuitBreaker userServiceCircuitBreaker;
 
-    @Value("${user-service.url:http://localhost:8081}")
-    private String userServiceUrl;
-
-    public AuthService(WebClient.Builder webClientBuilder, JwtUtil jwtUtil) {
+    public AuthService(WebClient.Builder webClientBuilder,
+                       JwtUtil jwtUtil,
+                       CircuitBreaker userServiceCircuitBreaker,
+                       @Value("${user-service.url:http://localhost:8081}") String userServiceUrl) {
         this.webClient = webClientBuilder.baseUrl(userServiceUrl).build();
         this.jwtUtil = jwtUtil;
+        this.userServiceCircuitBreaker = userServiceCircuitBreaker;
     }
 
     public Mono<String> authenticate(AuthRequest request) {
-        return webClient.post()
+        return withCircuitBreaker(webClient.post()
                 .uri("/api/users/authenticate")
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(request)
@@ -38,11 +43,11 @@ public class AuthService {
                     } else {
                         return Mono.error(new RuntimeException("Authentication failed"));
                     }
-                });
+                }));
     }
 
     public Mono<String> register(AuthRequest request) {
-        return webClient.post()
+        return withCircuitBreaker(webClient.post()
                 .uri("/api/users/register")
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(request)
@@ -55,7 +60,13 @@ public class AuthService {
                     } else {
                         return Mono.error(new RuntimeException("Registration failed"));
                     }
-                });
+                }));
+    }
+
+    private <T> Mono<T> withCircuitBreaker(Mono<T> upstream) {
+        return upstream
+                .transformDeferred(CircuitBreakerOperator.of(userServiceCircuitBreaker))
+                .onErrorMap(throwable -> new UserServiceUnavailableException("User service unavailable", throwable));
     }
 
     public Mono<Boolean> validateToken(String token) {

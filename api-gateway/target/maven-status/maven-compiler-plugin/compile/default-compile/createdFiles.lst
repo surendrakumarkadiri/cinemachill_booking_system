@@ -1,3 +1,6 @@
+com\cinemachill\gateway\config\Resilience4jConfig.class
+com\cinemachill\gateway\exception\GlobalExceptionHandler.class
+com\cinemachill\gateway\exception\UserServiceUnavailableException.class
 com\cinemachill\gateway\filter\JwtAuthenticationFilter.class
 com\cinemachill\gateway\util\JwtUtil.class
 com\cinemachill\gateway\dto\AuthResponse.class

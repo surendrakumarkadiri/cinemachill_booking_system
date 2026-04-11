@@ -1,0 +1,7 @@
+# Ignore Maven build outputs
+**/target/
+
+# Ignore archive files
+*.tar
+*.tar.gz
+*.tgz

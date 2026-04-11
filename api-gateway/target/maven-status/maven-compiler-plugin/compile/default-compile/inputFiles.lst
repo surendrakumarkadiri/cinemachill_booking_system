@@ -1,7 +1,10 @@
 C:\Users\ASUS\cinema_chill_booking_system\api-gateway\src\main\java\com\cinemachill\gateway\ApiGatewayApplication.java
+C:\Users\ASUS\cinema_chill_booking_system\api-gateway\src\main\java\com\cinemachill\gateway\config\Resilience4jConfig.java
 C:\Users\ASUS\cinema_chill_booking_system\api-gateway\src\main\java\com\cinemachill\gateway\controller\AuthController.java
 C:\Users\ASUS\cinema_chill_booking_system\api-gateway\src\main\java\com\cinemachill\gateway\dto\AuthRequest.java
 C:\Users\ASUS\cinema_chill_booking_system\api-gateway\src\main\java\com\cinemachill\gateway\dto\AuthResponse.java
+C:\Users\ASUS\cinema_chill_booking_system\api-gateway\src\main\java\com\cinemachill\gateway\exception\GlobalExceptionHandler.java
+C:\Users\ASUS\cinema_chill_booking_system\api-gateway\src\main\java\com\cinemachill\gateway\exception\UserServiceUnavailableException.java
 C:\Users\ASUS\cinema_chill_booking_system\api-gateway\src\main\java\com\cinemachill\gateway\filter\JwtAuthenticationFilter.java
 C:\Users\ASUS\cinema_chill_booking_system\api-gateway\src\main\java\com\cinemachill\gateway\service\AuthService.java
 C:\Users\ASUS\cinema_chill_booking_system\api-gateway\src\main\java\com\cinemachill\gateway\util\JwtUtil.java

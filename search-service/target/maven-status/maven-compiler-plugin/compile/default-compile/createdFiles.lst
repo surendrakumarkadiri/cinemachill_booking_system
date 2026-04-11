@@ -1,4 +1,5 @@
 com\cinemachill\searchservice\controller\SearchController.class
 com\cinemachill\searchservice\SearchServiceApplication.class
+com\cinemachill\searchservice\exception\GlobalExceptionHandler.class
 com\cinemachill\searchservice\service\SearchService.class
 com\cinemachill\searchservice\repository\SearchRepository.class
