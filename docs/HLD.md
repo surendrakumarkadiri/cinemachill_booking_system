@@ -41,6 +41,7 @@ The Cinema Chill Booking System is a Spring Boot-based microservices platform th
 
 - **Notification Service** (`notification-service`)
   - Sends notifications via email/SMS based on events and booking state.
+  - Provides OTP generation and verification for user authentication.
 
 - **Common Library** (`common-lib`)
   - Shares DTOs, request/response models, and error payloads across services.
@@ -115,8 +116,10 @@ Some routes are protected by JWT-based authentication filters; search and public
 2. Client posts reservation request to `POST /api/booking/reserve`.
 3. Booking Service creates a temporary seat hold.
 4. Client confirms booking at `POST /api/booking/confirm`.
-5. Payment Service processes payment and returns success/failure.
-6. Booking Service finalizes booking or releases hold based on payment result.
+5. Booking Service calls Payment Service at `POST /api/payments/process`.
+6. Payment Service processes payment and publishes success/failure events to Kafka.
+7. Notification Service listens to payment events and sends email notifications.
+8. Booking Service finalizes booking or releases hold based on payment result.
 
 ## 8. Resiliency and Fault Handling
 

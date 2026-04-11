@@ -8,6 +8,8 @@ C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachi
 C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\BookingStatus.java
 C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\ErrorResponse.java
 C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\EventDto.java
+C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\PaymentRequest.java
+C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\PaymentResponse.java
 C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\SeatDto.java
 C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\SeatStatus.java
 C:\Users\ASUS\cinema_chill_booking_system\common-lib\src\main\java\com\cinemachill\common\dto\ShowtimeDto.java

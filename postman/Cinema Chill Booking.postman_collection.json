@@ -510,6 +510,33 @@
               ]
             }
           }
+        },
+        {
+          "name": "Process Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": \"{{booking_id}}\",\n  \"amount\": 25.50,\n  \"paymentMethod\": \"credit_card\",\n  \"cardNumber\": \"4111111111111111\",\n  \"expiryDate\": \"12/25\",\n  \"cvv\": \"123\"\n}"
+            },
+            "url": {
+              "raw": "{{payment_service_url}}/api/payments/process",
+              "host": [
+                "{{payment_service_url}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "process"
+              ]
+            }
+          }
         }
       ]
     },
@@ -529,6 +556,62 @@
                 "api",
                 "notifications",
                 "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Send OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"purpose\": \"registration\"\n}"
+            },
+            "url": {
+              "raw": "{{notification_service_url}}/api/notifications/otp/send",
+              "host": [
+                "{{notification_service_url}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "otp",
+                "send"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"otp\": \"123456\",\n  \"purpose\": \"registration\"\n}"
+            },
+            "url": {
+              "raw": "{{notification_service_url}}/api/notifications/otp/verify",
+              "host": [
+                "{{notification_service_url}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "otp",
+                "verify"
               ]
             }
           }

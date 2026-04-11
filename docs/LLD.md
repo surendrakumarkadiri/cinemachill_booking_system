@@ -106,12 +106,24 @@ This document describes the implementation details, API contracts, data models, 
 ### 2.6 Payment Service
 
 - `GET /api/payments/health`
-- Other payment operations are implemented internally and exposed through booking flow.
+- `POST /api/payments/process`
+  - Request: `PaymentRequest`
+  - Response: `PaymentResponse`
+  - Publishes `payment.success` or `payment.failed` events to Kafka
 
 ### 2.7 Notification Service
 
 - `GET /api/notifications/health`
-- Notification publishing is event-driven through Kafka.
+- `POST /api/notifications/otp/send`
+  - Request: `OtpRequest`
+  - Response: `OtpResponse`
+  - Generates and emails OTP for specified purpose
+- `POST /api/notifications/otp/verify`
+  - Request: `OtpVerificationRequest`
+  - Response: `OtpResponse`
+  - Validates OTP and returns verification result
+- Listens to Kafka topics: `booking.confirmed`, `booking.cancelled`, `payment.success`, `payment.failed`
+- Sends email notifications for all events
 
 ## 3. Data Models
 
@@ -152,6 +164,15 @@ This document describes the implementation details, API contracts, data models, 
 
 - `AdminShowtimeRequest`
   - Showtime details for event scheduling.
+
+- `OtpRequest`
+  - `email`, `purpose` (e.g., "registration", "password_reset")
+
+- `OtpVerificationRequest`
+  - `email`, `otp`, `purpose`
+
+- `OtpResponse`
+  - `email`, `purpose`, `success`, `message`, `expiresAt`
 
 ## 4. Component Design
 
@@ -230,13 +251,28 @@ sequenceDiagram
   participant Gateway
   participant BookingService
   participant PaymentService
+  participant Kafka
+  participant NotificationService
 
   Client->>Gateway: POST /api/booking/confirm
   Gateway->>BookingService: POST /api/booking/confirm
-  BookingService->>PaymentService: Process payment
+  BookingService->>PaymentService: POST /api/payments/process
   PaymentService-->>BookingService: Payment result
-  BookingService-->>Gateway: Booking result
-  Gateway-->>Client: Confirmation response
+  alt Payment Success
+    BookingService->>Kafka: payment.success event
+    BookingService->>Kafka: booking.confirmed event
+    Kafka->>NotificationService: payment.success
+    Kafka->>NotificationService: booking.confirmed
+    NotificationService->>Client: Payment success email
+    NotificationService->>Client: Booking confirmed email
+    BookingService-->>Gateway: Booking confirmed
+  else Payment Failed
+    BookingService->>Kafka: payment.failed event
+    Kafka->>NotificationService: payment.failed
+    NotificationService->>Client: Payment failed email
+    BookingService-->>Gateway: Payment failed error
+  end
+  Gateway-->>Client: Response
 ```
 
 ## 6. Error Handling
@@ -269,8 +305,8 @@ sequenceDiagram
 | Event Service | Search events, retrieve event/showtime details, create events/showtimes | `event-service/src/main/java/com/cinemachill/eventservice/controller/EventController.java`, service classes | Admin-only create endpoints.
 | Search Service | Process search queries and return results from Elasticsearch | `search-service/src/main/java/com/cinemachill/searchservice/controller/SearchController.java` | Query params: `q`, `location`, `date`.
 | Booking Service | Seat hold, booking confirmation, release holds, booking retrieval | `booking-service/src/main/java/com/cinemachill/booking/controller/BookingFlowController.java`, service classes | Uses validation and returns 201 for reserve.
-| Payment Service | Expose payment health and handle payment integration | `payment-service/src/main/java/com/cinemachill/paymentservice/controller/PaymentController.java` | Internal provider integration handled in service logic.
-| Notification Service | Health and event-driven notification dispatch | `notification-service/src/main/java/com/cinemachill/notificationservice/controller/NotificationController.java` | Uses Kafka event listeners internally.
+| Payment Service | Expose payment health and process payments | `payment-service/src/main/java/com/cinemachill/paymentservice/controller/PaymentController.java`, `PaymentService.java`, `KafkaProducerService.java` | Publishes payment events to Kafka for notification service.
+| Notification Service | Health and event-driven notification dispatch, OTP generation and verification | `notification-service/src/main/java/com/cinemachill/notificationservice/service/NotificationService.java`, `OtpService.java` | Listens to booking and payment Kafka events, sends emails and OTPs.
 | Common Library | DTO definitions and error models shared across services | `common-lib/src/main/java/com/cinemachill/common/dto/**` | Ensures consistency in request/response payloads.
 
 ## 9. Future Extension Points

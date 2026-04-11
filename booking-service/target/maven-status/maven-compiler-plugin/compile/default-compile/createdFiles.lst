@@ -9,5 +9,6 @@ com\cinemachill\booking\config\KafkaConfig.class
 com\cinemachill\booking\exception\GlobalExceptionHandler.class
 com\cinemachill\booking\model\BookingEntity.class
 com\cinemachill\booking\repository\BookingRepository.class
+com\cinemachill\booking\config\WebClientConfig.class
 com\cinemachill\booking\controller\BookingController.class
 com\cinemachill\booking\model\SeatHoldEntity.class

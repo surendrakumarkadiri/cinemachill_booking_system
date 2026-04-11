@@ -11,9 +11,22 @@ import com.cinemachill.common.dto.BookingHoldResponse;
 import com.cinemachill.common.dto.BookingReserveRequest;
 import com.cinemachill.common.dto.BookingResponse;
 import com.cinemachill.common.dto.BookingStatus;
+import com.cinemachill.common.dto.PaymentRequest;
+import com.cinemachill.common.dto.PaymentResponse;
 import com.cinemachill.common.dto.SeatStatus;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
+
+import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
+import java.util.stream.Collectors;
 
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -32,16 +45,19 @@ public class BookingService {
     private final SeatRepository seatRepository;
     private final SeatHoldRepository seatHoldRepository;
     private final KafkaProducerService kafkaProducerService;
+    private final WebClient webClient;
     private final ConcurrentMap<String, Object> showLocks = new ConcurrentHashMap<>();
 
     public BookingService(BookingRepository bookingRepository,
                           SeatRepository seatRepository,
                           SeatHoldRepository seatHoldRepository,
-                          KafkaProducerService kafkaProducerService) {
+                          KafkaProducerService kafkaProducerService,
+                          WebClient.Builder webClientBuilder) {
         this.bookingRepository = bookingRepository;
         this.seatRepository = seatRepository;
         this.seatHoldRepository = seatHoldRepository;
         this.kafkaProducerService = kafkaProducerService;
+        this.webClient = webClientBuilder.baseUrl("http://localhost:8085").build();
     }
 
     public BookingHoldResponse reserveSeats(BookingReserveRequest request) {
@@ -103,13 +119,39 @@ public class BookingService {
                     .orElseThrow();
         }
 
-        String bookingId = UUID.randomUUID().toString();
+        // Calculate total amount for payment
         String showId = hold.getShowId();
+        List<SeatEntity> selectedSeats = hold.getSeatIds().stream()
+                .map(id -> seatRepository.findSeat(showId, id))
+                .collect(Collectors.toList());
+        double totalAmount = calculateTotalAmount(selectedSeats);
+
+        // Process payment first
+        PaymentRequest paymentRequest = new PaymentRequest();
+        paymentRequest.setBookingId(request.getHoldId()); // Use holdId as bookingId for now
+        paymentRequest.setAmount(totalAmount);
+        paymentRequest.setPaymentMethod("credit_card"); // Default for demo
+
+        PaymentResponse paymentResponse;
+        try {
+            paymentResponse = webClient.post()
+                    .uri("/api/payments/process")
+                    .bodyValue(paymentRequest)
+                    .retrieve()
+                    .bodyToMono(PaymentResponse.class)
+                    .block();
+        } catch (Exception e) {
+            throw new IllegalStateException("Payment service unavailable: " + e.getMessage());
+        }
+
+        if (!"success".equals(paymentResponse.getStatus())) {
+            throw new IllegalStateException("Payment failed: " + paymentResponse.getMessage());
+        }
+
+        // Payment successful, proceed with booking
+        String bookingId = UUID.randomUUID().toString();
         Object lock = showLocks.computeIfAbsent(showId, key -> new Object());
         synchronized (lock) {
-            List<SeatEntity> selectedSeats = hold.getSeatIds().stream()
-                    .map(id -> seatRepository.findSeat(showId, id))
-                    .collect(Collectors.toList());
             selectedSeats.forEach(seat -> {
                 seat.setStatus(SeatStatus.BOOKED);
                 seat.setBookingId(bookingId);
@@ -123,8 +165,8 @@ public class BookingService {
             booking.setShowId(showId);
             booking.setUserId(hold.getUserId());
             booking.setSeatIds(new ArrayList<>(hold.getSeatIds()));
-            booking.setPaymentId(request.getIdempotencyKey());
-            booking.setTotalAmount(calculateTotalAmount(selectedSeats));
+            booking.setPaymentId(paymentResponse.getPaymentId());
+            booking.setTotalAmount(totalAmount);
             booking.setStatus(BookingStatus.CONFIRMED);
             booking.setCreatedAt(hold.getCreatedAt());
             booking.setConfirmedAt(OffsetDateTime.now());

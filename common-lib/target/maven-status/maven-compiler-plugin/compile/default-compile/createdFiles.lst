@@ -1,5 +1,6 @@
 com\cinemachill\common\dto\AdminEventRequest.class
 com\cinemachill\common\dto\BookingStatus.class
+com\cinemachill\common\dto\PaymentResponse.class
 com\cinemachill\common\exception\InvalidRequestException.class
 com\cinemachill\common\exception\ConflictException.class
 com\cinemachill\common\dto\ErrorResponse.class
@@ -10,6 +11,7 @@ com\cinemachill\common\dto\BookingConfirmRequest.class
 com\cinemachill\common\dto\BookingReserveRequest.class
 com\cinemachill\common\exception\UnauthorizedException.class
 com\cinemachill\common\dto\ShowtimeDto.class
+com\cinemachill\common\dto\PaymentRequest.class
 com\cinemachill\common\dto\SeatDto.class
 com\cinemachill\common\exception\BaseServiceException.class
 com\cinemachill\common\dto\EventDto.class
